@@ -1,0 +1,28 @@
+src/
+├── config/
+│   └── firebase.js          # Inisialisasi Firebase App, Auth, dan Firestore
+├── context/
+│   ├── AuthContext.jsx      # Mengelola status login Admin (isAdmin, user, login, logout)
+│   └── DataContext.jsx      # Mengambil & menyinkronkan data dari Firestore (profile, projects, dll.)
+├── services/
+│   ├── firestoreService.js  # Fungsi CRUD (create, read, update, delete) ke Firestore
+│   └── cloudinaryService.js # Fungsi upload gambar langsung ke Cloudinary (gratis tanpa billing)
+├── components/
+│   ├── layout/
+│   │   ├── Navbar.jsx       # Floating Glass Navbar (Desktop) & Bottom Dock (Mobile)
+│   │   └── AdminDock.jsx    # Kontrol cepat Admin (+ Project, Edit Profile, Logout)
+│   ├── sections/
+│   │   ├── HeroBento.jsx    # Bento Grid profil, status, statistik, dan aksi cepat
+│   │   ├── Projects.jsx     # Filter kategori (App Dev, Data, Else) & grid kartu proyek
+│   │   ├── Experience.jsx   # Timeline pengalaman & pendidikan
+│   │   └── Skills.jsx       # Matriks keahlian per kategori
+│   ├── modals/
+│   │   ├── ProjectDetailModal.jsx # Slide-over (Desktop) / Bottom Sheet (Mobile) studi kasus
+│   │   ├── ProjectFormModal.jsx   # Form tambah/edit proyek kompleks + upload gambar
+│   │   ├── ProfileFormModal.jsx   # Form edit bio, foto profil, dan link CV
+│   │   └── LoginModal.jsx         # Form login rahasia Admin
+│   └── ui/
+│       └── Badge.jsx        # Komponen badge warna dinamis per kategori
+├── App.jsx
+├── main.jsx
+└── index.css                # Import Tailwind & custom scrollbar/font

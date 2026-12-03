@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-zinc-50 text-zinc-900 dark:bg-[#09090B] dark:text-zinc-50 antialiased transition-colors duration-300;
+  }
+}
+
+/* Utilitas untuk horizontal scroll filter di mobile tanpa scrollbar kasar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
