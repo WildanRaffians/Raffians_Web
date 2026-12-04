@@ -14,8 +14,13 @@ export default function ProfileFormModal({ isOpen, onClose }) {
     isAvailable: true,
     avatarUrl: "",
     cvUrl: "",
+    address: "",
     github: "",
     linkedin: "",
+    instagram: "",
+    youtube: "",
+    x: "",
+    facebook: "",
     email: "",
   });
   const [uploading, setUploading] = useState(false);
@@ -31,8 +36,13 @@ export default function ProfileFormModal({ isOpen, onClose }) {
         isAvailable: profile.isAvailable ?? true,
         avatarUrl: profile.avatarUrl || "",
         cvUrl: profile.cvUrl || "",
+        address: profile.address || "",
         github: profile.github || "",
         linkedin: profile.linkedin || "",
+        instagram: profile.instagram || "",
+        youtube: profile.youtube || "",
+        x: profile.x || "",
+        facebook: profile.facebook || "",
         email: profile.email || "",
       });
     }
@@ -48,7 +58,7 @@ export default function ProfileFormModal({ isOpen, onClose }) {
       const url = await uploadImageToCloudinary(file);
       setFormData((prev) => ({ ...prev, avatarUrl: url }));
     } catch (error) {
-      alert(error.message || "Gagal mengunggah foto.");
+      alert(error.message || "Failed to upload photo.");
     } finally {
       setUploading(false);
     }
@@ -71,15 +81,20 @@ export default function ProfileFormModal({ isOpen, onClose }) {
         isAvailable: formData.isAvailable,
         avatarUrl: formData.avatarUrl,
         cvUrl: formData.cvUrl,
+        address: formData.address,
         github: formData.github,
         linkedin: formData.linkedin,
+        instagram: formData.instagram,
+        youtube: formData.youtube,
+        x: formData.x,
+        facebook: formData.facebook,
         email: formData.email,
       });
 
       await refreshData();
       onClose();
     } catch (error) {
-      alert("Gagal menyimpan profil: " + error.message);
+      alert("Failed to save profile: " + error.message);
     } finally {
       setSaving(false);
     }
@@ -90,7 +105,7 @@ export default function ProfileFormModal({ isOpen, onClose }) {
       <div className="w-full h-[92vh] sm:h-auto sm:max-h-[90vh] sm:max-w-2xl flex flex-col rounded-t-3xl sm:rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl overflow-hidden">
         {/* Header Modal */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 shrink-0">
-          <h3 className="font-semibold text-lg">Edit Profil Utama</h3>
+          <h3 className="font-semibold text-lg">Edit Main Profile</h3>
           <button
             onClick={onClose}
             className="p-2 rounded-xl text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition"
@@ -121,7 +136,7 @@ export default function ProfileFormModal({ isOpen, onClose }) {
                 ) : (
                   <Upload className="w-4 h-4 text-indigo-500" />
                 )}
-                <span>{uploading ? "Mengunggah..." : "Upload Foto (Cloudinary)"}</span>
+                <span>{uploading ? "Uploading..." : "Upload Photo (Cloudinary)"}</span>
                 <input
                   type="file"
                   accept="image/*"
@@ -132,7 +147,7 @@ export default function ProfileFormModal({ isOpen, onClose }) {
               </label>
               <input
                 type="url"
-                placeholder="Atau tempel URL foto langsung..."
+                placeholder="Or paste photo URL directly..."
                 value={formData.avatarUrl}
                 onChange={(e) =>
                   setFormData({ ...formData, avatarUrl: e.target.value })
@@ -145,7 +160,7 @@ export default function ProfileFormModal({ isOpen, onClose }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Nama Lengkap
+                Full Name
               </label>
               <input
                 type="text"
@@ -158,7 +173,7 @@ export default function ProfileFormModal({ isOpen, onClose }) {
 
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Status Ketersediaan
+                Availability Status
               </label>
               <div className="flex gap-2">
                 <input
@@ -180,7 +195,7 @@ export default function ProfileFormModal({ isOpen, onClose }) {
                       : "border-amber-500/40 bg-amber-500/10 text-amber-500"
                   }`}
                 >
-                  {formData.isAvailable ? "Hijau" : "Kuning"}
+                  {formData.isAvailable ? "Green" : "Yellow"}
                 </button>
               </div>
             </div>
@@ -188,7 +203,7 @@ export default function ProfileFormModal({ isOpen, onClose }) {
 
           <div>
             <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-              Role / Keahlian Utama (pisahkan dengan koma untuk animasi berganti)
+              Roles / Core Expertise (comma-separated for rotating animation)
             </label>
             <input
               type="text"
@@ -203,7 +218,7 @@ export default function ProfileFormModal({ isOpen, onClose }) {
 
           <div>
             <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-              Bio Singkat
+              Short Bio
             </label>
             <textarea
               rows={3}
@@ -217,7 +232,7 @@ export default function ProfileFormModal({ isOpen, onClose }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Link CV (Google Drive / PDF)
+                CV Link (Google Drive / PDF)
               </label>
               <input
                 type="url"
@@ -230,7 +245,7 @@ export default function ProfileFormModal({ isOpen, onClose }) {
 
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Email Kontak
+                Contact Email
               </label>
               <input
                 type="email"
@@ -242,7 +257,34 @@ export default function ProfileFormModal({ isOpen, onClose }) {
 
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                URL GitHub
+                Address / Location
+              </label>
+              <input
+                type="text"
+                value={formData.address}
+                onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                placeholder="Subang, West Java, Indonesia"
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-zinc-500 mb-1.5">
+                LinkedIn URL
+              </label>
+              <input
+                type="url"
+                value={formData.linkedin}
+                onChange={(e) =>
+                  setFormData({ ...formData, linkedin: e.target.value })
+                }
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-zinc-500 mb-1.5">
+                GitHub URL
               </label>
               <input
                 type="url"
@@ -254,14 +296,58 @@ export default function ProfileFormModal({ isOpen, onClose }) {
 
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                URL LinkedIn
+                Instagram URL
               </label>
               <input
                 type="url"
-                value={formData.linkedin}
+                value={formData.instagram}
                 onChange={(e) =>
-                  setFormData({ ...formData, linkedin: e.target.value })
+                  setFormData({ ...formData, instagram: e.target.value })
                 }
+                placeholder="https://instagram.com/username"
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-zinc-500 mb-1.5">
+                YouTube URL
+              </label>
+              <input
+                type="url"
+                value={formData.youtube}
+                onChange={(e) =>
+                  setFormData({ ...formData, youtube: e.target.value })
+                }
+                placeholder="https://youtube.com/@channel"
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-zinc-500 mb-1.5">
+                X / Twitter URL
+              </label>
+              <input
+                type="url"
+                value={formData.x}
+                onChange={(e) => setFormData({ ...formData, x: e.target.value })}
+                placeholder="https://x.com/username"
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-zinc-500 mb-1.5">
+                Facebook URL
+              </label>
+              <input
+                type="url"
+                value={formData.facebook}
+                onChange={(e) =>
+                  setFormData({ ...formData, facebook: e.target.value })
+                }
+                placeholder="https://facebook.com/username"
                 className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
@@ -273,7 +359,7 @@ export default function ProfileFormModal({ isOpen, onClose }) {
               onClick={onClose}
               className="rounded-xl px-4 py-2.5 text-sm font-medium text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition"
             >
-              Batal
+              Cancel
             </button>
             <button
               type="submit"
@@ -285,7 +371,7 @@ export default function ProfileFormModal({ isOpen, onClose }) {
               ) : (
                 <Save className="w-4 h-4" />
               )}
-              <span>Simpan Perubahan</span>
+              <span>Save Changes</span>
             </button>
           </div>
         </form>

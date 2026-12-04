@@ -6,16 +6,21 @@ const DataContext = createContext();
 export const usePortfolioData = () => useContext(DataContext);
 
 const DEFAULT_PROFILE = {
-  name: "Nama Anda",
+  name: "Your Name",
   roles: ["Application Developer", "Data Enthusiast", "Problem Solver"],
-  bio: "Membangun solusi perangkat lunak modern, sistem berbasis data, dan eksplorasi teknologi yang berdampak nyata.",
+  bio: "Building modern software solutions, data-driven systems, and impactful technology explorations.",
   statusText: "Open to Work & Collaboration",
   isAvailable: true,
   avatarUrl: "",
   cvUrl: "",
+  address: "Subang, West Java, Indonesia",
   github: "https://github.com",
   linkedin: "https://linkedin.com",
-  email: "email@anda.com",
+  instagram: "https://instagram.com",
+  youtube: "https://youtube.com",
+  x: "https://x.com",
+  facebook: "https://facebook.com",
+  email: "your@email.com",
 };
 
 export const DataProvider = ({ children }) => {

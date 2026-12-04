@@ -35,14 +35,14 @@ export default function Projects({
 
   const handleDelete = async (e, project) => {
     e.stopPropagation();
-    if (!window.confirm(`Hapus proyek "${project.title}" secara permanen?`)) {
+    if (!window.confirm(`Permanently delete project "${project.title}"?`)) {
       return;
     }
     try {
       await deleteCollectionItem("projects", project.id);
       await refreshData();
     } catch (error) {
-      alert("Gagal menghapus proyek: " + error.message);
+      alert("Failed to delete project: " + error.message);
     }
   };
 
@@ -55,7 +55,7 @@ export default function Projects({
             Selected Works
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            Proyek & Studi Kasus
+            Projects & Case Studies
           </h2>
         </div>
 
@@ -91,7 +91,7 @@ export default function Projects({
       {filteredProjects.length === 0 ? (
         <div className="rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-800 p-12 text-center">
           <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-4">
-            Belum ada proyek di kategori ini.
+            No projects in this category yet.
           </p>
           {isAdmin && (
             <button
@@ -99,7 +99,7 @@ export default function Projects({
               className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2.5 text-xs font-medium transition cursor-pointer"
             >
               <FolderPlus className="w-4 h-4" />
-              <span>Tambah Proyek Pertama</span>
+              <span>Add First Project</span>
             </button>
           )}
         </div>
@@ -132,14 +132,14 @@ export default function Projects({
                           e.stopPropagation();
                           onEditProject(project);
                         }}
-                        title="Edit Proyek"
+                        title="Edit Project"
                         className="p-2 rounded-xl bg-zinc-950/80 text-indigo-400 hover:bg-indigo-600 hover:text-white border border-zinc-700/80 backdrop-blur-md transition cursor-pointer"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={(e) => handleDelete(e, project)}
-                        title="Hapus Proyek"
+                        title="Delete Project"
                         className="p-2 rounded-xl bg-zinc-950/80 text-red-400 hover:bg-red-600 hover:text-white border border-zinc-700/80 backdrop-blur-md transition cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -149,7 +149,7 @@ export default function Projects({
 
                   <div>
                     {/* Thumbnail */}
-                    <div className="relative h-48 sm:h-52 w-full bg-zinc-100 dark:bg-zinc-950 overflow-hidden border-b border-zinc-200/70 dark:border-zinc-800/70">
+                    <div className="relative h-48 sm:h-56 w-full bg-zinc-100 dark:bg-zinc-950 overflow-hidden border-b border-zinc-200/70 dark:border-zinc-800/70">
                       {thumbnail ? (
                         <img
                           src={thumbnail}

@@ -108,7 +108,7 @@ export default function ProjectDetailModal({ project, onClose }) {
                 <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-4">
                   <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-500 mb-2">
                     <AlertTriangle className="w-4 h-4" />
-                    <span>Latar Belakang & Masalah</span>
+                    <span>Background & Problem</span>
                   </div>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed whitespace-pre-line">
                     {project.problem}
@@ -120,7 +120,7 @@ export default function ProjectDetailModal({ project, onClose }) {
                 <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-4">
                   <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigo-500 mb-2">
                     <Cpu className="w-4 h-4" />
-                    <span>Arsitektur & Solusi</span>
+                    <span>Architecture & Solution</span>
                   </div>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed whitespace-pre-line">
                     {project.solution}
@@ -134,7 +134,7 @@ export default function ProjectDetailModal({ project, onClose }) {
           {features.length > 0 && (
             <div>
               <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-3">
-                Fitur Utama & Hasil
+                Key Features & Results
               </h4>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {features.map((feat, idx) => (
@@ -154,7 +154,7 @@ export default function ProjectDetailModal({ project, onClose }) {
           {techStack.length > 0 && (
             <div>
               <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-2.5">
-                Teknologi & Tools
+                Technologies & Tools
               </h4>
               <div className="flex flex-wrap gap-2">
                 {techStack.map((tech) => (

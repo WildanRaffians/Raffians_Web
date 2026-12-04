@@ -58,7 +58,7 @@ export default function SkillFormModal({ isOpen, onClose, initialData }) {
       await refreshData();
       onClose();
     } catch (error) {
-      alert("Gagal menyimpan skill: " + error.message);
+      alert("Failed to save skill: " + error.message);
     } finally {
       setSaving(false);
     }
@@ -69,7 +69,7 @@ export default function SkillFormModal({ isOpen, onClose, initialData }) {
       <div className="w-full sm:max-w-md flex flex-col rounded-t-3xl sm:rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
           <h3 className="font-semibold text-lg">
-            {initialData ? "Edit Skill" : "Tambah Skill Baru"}
+            {initialData ? "Edit Skill" : "Add New Skill"}
           </h3>
           <button
             onClick={onClose}
@@ -82,21 +82,21 @@ export default function SkillFormModal({ isOpen, onClose, initialData }) {
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
             <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-              Nama Teknologi / Keahlian *
+              Technology / Skill Name *
             </label>
             <input
               type="text"
               required
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder="Contoh: React, Python, SQL, Arduino"
+              placeholder="e.g., React, Python, SQL, Arduino"
               className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
             />
           </div>
 
           <div>
             <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-              Kategori *
+              Category *
             </label>
             <select
               value={formData.category}
@@ -114,7 +114,7 @@ export default function SkillFormModal({ isOpen, onClose, initialData }) {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Tingkat / Label (Opsional)
+                Level / Label (Optional)
               </label>
               <input
                 type="text"
@@ -129,7 +129,7 @@ export default function SkillFormModal({ isOpen, onClose, initialData }) {
 
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Urutan
+                Order
               </label>
               <input
                 type="number"
@@ -148,7 +148,7 @@ export default function SkillFormModal({ isOpen, onClose, initialData }) {
               onClick={onClose}
               className="rounded-xl px-4 py-2.5 text-sm font-medium text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition"
             >
-              Batal
+              Cancel
             </button>
             <button
               type="submit"
@@ -160,7 +160,7 @@ export default function SkillFormModal({ isOpen, onClose, initialData }) {
               ) : (
                 <Save className="w-4 h-4" />
               )}
-              <span>Simpan</span>
+              <span>Save</span>
             </button>
           </div>
         </form>

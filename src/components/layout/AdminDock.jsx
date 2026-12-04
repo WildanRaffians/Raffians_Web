@@ -1,21 +1,33 @@
-import { UserCog, FolderPlus, Briefcase, Cpu, LogOut } from "lucide-react";
+import {
+  UserCog,
+  GraduationCap,
+  FolderPlus,
+  Briefcase,
+  Cpu,
+  Award,
+  LogOut,
+} from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
 export default function AdminDock({
   onEditProfile,
-  onAddProject,
+  onAddEducation,
   onAddExperience,
+  onAddProject,
   onAddSkill,
+  onAddCertification,
 }) {
   const { isAdmin, logout } = useAuth();
 
   if (!isAdmin) return null;
 
   const actions = [
-    { label: "Profil", icon: UserCog, onClick: onEditProfile },
-    { label: "+ Proyek", icon: FolderPlus, onClick: onAddProject },
-    { label: "+ Pengalaman", icon: Briefcase, onClick: onAddExperience },
+    { label: "Profile", icon: UserCog, onClick: onEditProfile },
+    { label: "+ Education", icon: GraduationCap, onClick: onAddEducation },
+    { label: "+ Experience", icon: Briefcase, onClick: onAddExperience },
+    { label: "+ Project", icon: FolderPlus, onClick: onAddProject },
     { label: "+ Skill", icon: Cpu, onClick: onAddSkill },
+    { label: "+ Certification", icon: Award, onClick: onAddCertification },
   ];
 
   return (
@@ -39,7 +51,7 @@ export default function AdminDock({
 
         <button
           onClick={logout}
-          title="Keluar Mode Admin"
+          title="Exit Admin Mode"
           className="flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-medium text-red-400 hover:bg-red-500/20 transition active:scale-95 cursor-pointer"
         >
           <LogOut className="w-3.5 h-3.5" />

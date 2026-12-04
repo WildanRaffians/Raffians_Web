@@ -1,5 +1,14 @@
 import { useState, useEffect } from "react";
-import { Home, FolderGit2, Briefcase, Cpu, Sun, Moon, ShieldCheck } from "lucide-react";
+import {
+  Home,
+  GraduationCap,
+  FolderGit2,
+  Briefcase,
+  Cpu,
+  Award,
+  Sun,
+  Moon,
+} from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { usePortfolioData } from "../../context/DataContext";
 
@@ -44,10 +53,12 @@ export default function Navbar({ onOpenLogin }) {
   };
 
   const navItems = [
-    { label: "Home", href: "#home", icon: Home },
-    { label: "Projects", href: "#projects", icon: FolderGit2 },
-    { label: "Experience", href: "#experience", icon: Briefcase },
-    { label: "Skills", href: "#skills", icon: Cpu },
+    { label: "Home", mobileLabel: "Home", href: "#home", icon: Home },
+    { label: "Education", mobileLabel: "Edu", href: "#education", icon: GraduationCap },
+    { label: "Experience", mobileLabel: "Exp", href: "#experience", icon: Briefcase },
+    { label: "Projects", mobileLabel: "Projects", href: "#projects", icon: FolderGit2 },
+    { label: "Skills", mobileLabel: "Skills", href: "#skills", icon: Cpu },
+    { label: "Certifications", mobileLabel: "Certs", href: "#certifications", icon: Award },
   ];
 
   const initials = profile?.name
@@ -62,43 +73,41 @@ export default function Navbar({ onOpenLogin }) {
   return (
     <>
       {/* TOP NAVBAR (Desktop penuh, Mobile hanya header ringkas) */}
-      <header className="fixed top-4 inset-x-0 z-40 px-4 pointer-events-none">
-        <div className="max-w-5xl mx-auto flex items-center justify-between rounded-full border border-zinc-200/80 dark:border-zinc-800/80 bg-white/75 dark:bg-zinc-950/75 backdrop-blur-md px-4 py-2.5 shadow-lg pointer-events-auto">
-          {/* Logo / Trigger Rahasia */}
+      <header className="fixed top-4 inset-x-0 z-40 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pointer-events-none">
+        <div className="w-full flex items-center justify-between rounded-full border border-zinc-200/80 dark:border-zinc-800/80 bg-white/75 dark:bg-zinc-950/75 backdrop-blur-md px-4 sm:px-6 py-2.5 shadow-lg pointer-events-auto">
+          {/* Logo / Trigger Rahasia & Badge Admin */}
           <button
             onClick={handleSecretLogoTap}
-            className="flex items-center gap-2 font-mono font-bold text-sm tracking-tight select-none cursor-pointer"
+            className="flex items-center gap-2.5 font-mono font-bold text-sm tracking-tight select-none cursor-pointer"
             title="Portfolio"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-white text-xs">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-white text-xs shrink-0">
               {initials}
             </span>
+            {isAdmin && (
+              <span className="inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/40 px-2.5 py-0.5 text-[11px] font-mono font-medium text-emerald-500">
+                Admin
+              </span>
+            )}
             <span className="hidden sm:inline text-zinc-800 dark:text-zinc-200">
               {profile?.name || "Portfolio"}
             </span>
           </button>
 
-          {/* Menu Desktop */}
-          <nav className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* Status Admin & Toggle Tema */}
+          {/* Menu Desktop & Toggle Tema di Sisi Kanan */}
           <div className="flex items-center gap-2">
-            {isAdmin && (
-              <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 text-xs font-mono text-emerald-500">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Admin</span>
-              </span>
-            )}
+            <nav className="hidden md:flex items-center gap-1">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
             <button
               onClick={() => setDarkMode(!darkMode)}
               aria-label="Toggle Theme"
@@ -111,18 +120,18 @@ export default function Navbar({ onOpenLogin }) {
       </header>
 
       {/* BOTTOM FLOATING DOCK (Khusus Layar Mobile < 768px) */}
-      <nav className="md:hidden fixed bottom-4 inset-x-4 z-40">
-        <div className="mx-auto max-w-sm flex items-center justify-around rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-lg p-2 shadow-2xl">
+      <nav className="md:hidden fixed bottom-4 inset-x-3 z-40">
+        <div className="mx-auto max-w-md flex items-center justify-around rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-lg p-1.5 shadow-2xl">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
               <a
                 key={item.href}
                 href={item.href}
-                className="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-indigo-500 dark:hover:text-indigo-400 active:scale-95 transition"
+                className="flex-1 flex flex-col items-center justify-center min-w-[44px] min-h-[44px] rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-indigo-500 dark:hover:text-indigo-400 active:scale-95 transition"
               >
-                <Icon className="w-5 h-5 mb-0.5" />
-                <span className="text-[10px] font-medium">{item.label}</span>
+                <Icon className="w-4 h-4 mb-0.5" />
+                <span className="text-[10px] font-medium">{item.mobileLabel}</span>
               </a>
             );
           })}

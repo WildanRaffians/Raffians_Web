@@ -6,14 +6,20 @@ import {
   updateCollectionItem,
 } from "../../services/firestoreService";
 
-export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
+export default function ExperienceFormModal({
+  isOpen,
+  onClose,
+  initialData,
+  defaultType = "Internship",
+}) {
   const { refreshData } = usePortfolioData();
   const [formData, setFormData] = useState({
     role: "",
     organization: "",
-    type: "Internship",
+    type: defaultType,
     startDate: "",
     endDate: "",
+    credentialUrl: "",
     descriptionText: "",
     order: 1,
   });
@@ -25,9 +31,10 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
         setFormData({
           role: initialData.role || "",
           organization: initialData.organization || "",
-          type: initialData.type || "Internship",
+          type: initialData.type || defaultType,
           startDate: initialData.startDate || "",
           endDate: initialData.endDate || "",
+          credentialUrl: initialData.credentialUrl || "",
           descriptionText: (initialData.description || []).join("\n"),
           order: initialData.order ?? 1,
         });
@@ -35,17 +42,32 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
         setFormData({
           role: "",
           organization: "",
-          type: "Internship",
+          type: defaultType,
           startDate: "",
           endDate: "",
+          credentialUrl: "",
           descriptionText: "",
           order: 1,
         });
       }
     }
-  }, [initialData, isOpen]);
+  }, [initialData, isOpen, defaultType]);
 
   if (!isOpen) return null;
+
+  const isEducation = formData.type === "Education";
+  const isCertification = formData.type === "Certification";
+  const modalTitle = initialData
+    ? isEducation
+      ? "Edit Education"
+      : isCertification
+      ? "Edit Certification"
+      : "Edit Experience"
+    : isEducation
+    ? "Add New Education"
+    : isCertification
+    ? "Add New Certification"
+    : "Add New Experience";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -57,6 +79,7 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
         type: formData.type,
         startDate: formData.startDate,
         endDate: formData.endDate,
+        credentialUrl: formData.credentialUrl,
         description: formData.descriptionText
           .split("\n")
           .map((line) => line.trim())
@@ -73,7 +96,7 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
       await refreshData();
       onClose();
     } catch (error) {
-      alert("Gagal menyimpan pengalaman: " + error.message);
+      alert("Failed to save entry: " + error.message);
     } finally {
       setSaving(false);
     }
@@ -83,9 +106,7 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm sm:p-4">
       <div className="w-full h-[90vh] sm:h-auto sm:max-h-[90vh] sm:max-w-xl flex flex-col rounded-t-3xl sm:rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 shrink-0">
-          <h3 className="font-semibold text-lg">
-            {initialData ? "Edit Pengalaman" : "Tambah Pengalaman Baru"}
-          </h3>
+          <h3 className="font-semibold text-lg">{modalTitle}</h3>
           <button
             onClick={onClose}
             className="p-2 rounded-xl text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition"
@@ -97,14 +118,24 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-4">
           <div>
             <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-              Posisi / Peran / Gelar *
+              {isEducation
+                ? "Degree / Major *"
+                : isCertification
+                ? "Certification Name *"
+                : "Role / Position *"}
             </label>
             <input
               type="text"
               required
               value={formData.role}
               onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-              placeholder="Contoh: Full Stack Developer Intern"
+              placeholder={
+                isEducation
+                  ? "e.g., B.S. in Computer Science"
+                  : isCertification
+                  ? "e.g., Web Development Fundamentals"
+                  : "e.g., Full Stack Developer Intern"
+              }
               className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
             />
           </div>
@@ -112,7 +143,7 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Instansi / Perusahaan / Kampus *
+                Organization / Company / University *
               </label>
               <input
                 type="text"
@@ -121,14 +152,14 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
                 onChange={(e) =>
                   setFormData({ ...formData, organization: e.target.value })
                 }
-                placeholder="Nama perusahaan atau institusi"
+                placeholder="Company, issuer, or institution name"
                 className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Tipe
+                Type
               </label>
               <select
                 value={formData.type}
@@ -147,7 +178,7 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
           <div className="grid grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Mulai *
+                Start *
               </label>
               <input
                 type="text"
@@ -163,7 +194,7 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
 
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Selesai
+                End
               </label>
               <input
                 type="text"
@@ -171,14 +202,14 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
                 onChange={(e) =>
                   setFormData({ ...formData, endDate: e.target.value })
                 }
-                placeholder="Sekarang"
+                placeholder="Present"
                 className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-3 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Urutan
+                Order
               </label>
               <input
                 type="number"
@@ -191,9 +222,26 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
             </div>
           </div>
 
+          {isCertification && (
+            <div>
+              <label className="block text-xs font-medium text-zinc-500 mb-1.5">
+                Credential / Certificate URL (Optional)
+              </label>
+              <input
+                type="url"
+                value={formData.credentialUrl}
+                onChange={(e) =>
+                  setFormData({ ...formData, credentialUrl: e.target.value })
+                }
+                placeholder="https://www.dicoding.com/certificates/..."
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+          )}
+
           <div>
             <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-              Deskripsi & Pencapaian (1 baris = 1 poin bullet)
+              Description & Achievements (1 line = 1 bullet point)
             </label>
             <textarea
               rows={4}
@@ -201,7 +249,7 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
               onChange={(e) =>
                 setFormData({ ...formData, descriptionText: e.target.value })
               }
-              placeholder={"Mengembangkan dashboard monitoring berbasis React\nMengoptimalkan query database hingga 40%"}
+              placeholder={"Developed a React-based monitoring dashboard\nOptimized database queries by 40%"}
               className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
             />
           </div>
@@ -212,7 +260,7 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
               onClick={onClose}
               className="rounded-xl px-4 py-2.5 text-sm font-medium text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition"
             >
-              Batal
+              Cancel
             </button>
             <button
               type="submit"
@@ -224,7 +272,7 @@ export default function ExperienceFormModal({ isOpen, onClose, initialData }) {
               ) : (
                 <Save className="w-4 h-4" />
               )}
-              <span>Simpan</span>
+              <span>Save</span>
             </button>
           </div>
         </form>

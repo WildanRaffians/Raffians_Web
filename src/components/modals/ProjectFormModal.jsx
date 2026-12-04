@@ -77,7 +77,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
         images: [...prev.images, ...uploadedUrls],
       }));
     } catch (error) {
-      alert(error.message || "Gagal mengunggah gambar.");
+      alert(error.message || "Failed to upload image.");
     } finally {
       setUploading(false);
     }
@@ -132,7 +132,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
       await refreshData();
       onClose();
     } catch (error) {
-      alert("Gagal menyimpan proyek: " + error.message);
+      alert("Failed to save project: " + error.message);
     } finally {
       setSaving(false);
     }
@@ -143,7 +143,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
       <div className="w-full h-[94vh] sm:h-auto sm:max-h-[90vh] sm:max-w-3xl flex flex-col rounded-t-3xl sm:rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 shrink-0">
           <h3 className="font-semibold text-lg">
-            {initialData ? "Edit Proyek" : "Tambah Proyek Baru"}
+            {initialData ? "Edit Project" : "Add New Project"}
           </h3>
           <button
             onClick={onClose}
@@ -158,7 +158,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
             <div className="sm:col-span-6">
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Judul Proyek *
+                Project Title *
               </label>
               <input
                 type="text"
@@ -167,14 +167,14 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
                 onChange={(e) =>
                   setFormData({ ...formData, title: e.target.value })
                 }
-                placeholder="Contoh: Sistem Optimasi Rute Logistik"
+                placeholder="e.g., Logistics Route Optimization System"
                 className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
             <div className="sm:col-span-4">
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Kategori *
+                Category *
               </label>
               <select
                 value={formData.category}
@@ -185,13 +185,13 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
               >
                 <option value="app-dev">Application Dev</option>
                 <option value="data">Data Related</option>
-                <option value="else">Else (IoT / Riset / Lainnya)</option>
+                <option value="else">Else (IoT / Research / Other)</option>
               </select>
             </div>
 
             <div className="sm:col-span-2">
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Urutan
+                Order
               </label>
               <input
                 type="number"
@@ -207,7 +207,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
           {/* Ringkasan Singkat */}
           <div>
             <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-              Ringkasan Singkat (Tampil di Kartu Depan) *
+              Short Summary (Shown on Card) *
             </label>
             <textarea
               rows={2}
@@ -216,7 +216,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
               onChange={(e) =>
                 setFormData({ ...formData, summary: e.target.value })
               }
-              placeholder="Deskripsi singkat tentang tujuan dan hasil utama proyek..."
+              placeholder="Brief description of the project's goal and key outcome..."
               className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
             />
           </div>
@@ -225,7 +225,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Latar Belakang / Masalah (Opsional)
+                Background / Problem (Optional)
               </label>
               <textarea
                 rows={4}
@@ -233,14 +233,14 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
                 onChange={(e) =>
                   setFormData({ ...formData, problem: e.target.value })
                 }
-                placeholder="Masalah apa yang ingin diselesaikan?"
+                placeholder="What problem does it solve?"
                 className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Arsitektur / Metodologi Solusi (Opsional)
+                Architecture / Solution Approach (Optional)
               </label>
               <textarea
                 rows={4}
@@ -248,7 +248,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
                 onChange={(e) =>
                   setFormData({ ...formData, solution: e.target.value })
                 }
-                placeholder="Bagaimana pendekatan teknis, algoritma, atau alur sistemnya?"
+                placeholder="How do the technical approach, algorithm, or system flow work?"
                 className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
@@ -258,7 +258,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Fitur Utama / Pencapaian (1 baris = 1 poin)
+                Key Features / Achievements (1 line = 1 bullet)
               </label>
               <textarea
                 rows={3}
@@ -266,14 +266,14 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
                 onChange={(e) =>
                   setFormData({ ...formData, featuresText: e.target.value })
                 }
-                placeholder={"Autentikasi Role-Based\nVisualisasi Grafik Real-time\nAkurasi Model 94%"}
+                placeholder={"Role-Based Authentication\nReal-time Chart Visualization\n94% Model Accuracy"}
                 className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                Tech Stack / Tools (pisahkan dengan koma)
+                Tech Stack / Tools (comma-separated)
               </label>
               <textarea
                 rows={3}
@@ -290,7 +290,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
           {/* Galeri Screenshot */}
           <div className="space-y-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4">
             <label className="block text-xs font-medium text-zinc-500">
-              Screenshot / Galeri Proyek (Gambar pertama menjadi thumbnail)
+              Screenshots / Project Gallery (First image becomes thumbnail)
             </label>
 
             <div className="flex flex-col sm:flex-row gap-2">
@@ -300,7 +300,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
                 ) : (
                   <Upload className="w-4 h-4" />
                 )}
-                <span>{uploading ? "Mengunggah..." : "Upload Gambar"}</span>
+                <span>{uploading ? "Uploading..." : "Upload Images"}</span>
                 <input
                   type="file"
                   multiple
@@ -316,7 +316,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
                   type="url"
                   value={imageUrlInput}
                   onChange={(e) => setImageUrlInput(e.target.value)}
-                  placeholder="Atau tempel URL gambar..."
+                  placeholder="Or paste image URL..."
                   className="flex-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none"
                 />
                 <button
@@ -358,7 +358,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                URL Live Demo (Opsional)
+                Live Demo URL (Optional)
               </label>
               <input
                 type="url"
@@ -366,14 +366,14 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
                 onChange={(e) =>
                   setFormData({ ...formData, liveUrl: e.target.value })
                 }
-                placeholder="https://proyek-anda.vercel.app"
+                placeholder="https://your-project.vercel.app"
                 className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
             <div>
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">
-                URL Repository GitHub (Opsional)
+                GitHub Repository URL (Optional)
               </label>
               <input
                 type="url"
@@ -393,7 +393,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
               onClick={onClose}
               className="rounded-xl px-4 py-2.5 text-sm font-medium text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition"
             >
-              Batal
+              Cancel
             </button>
             <button
               type="submit"
@@ -405,7 +405,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
               ) : (
                 <Save className="w-4 h-4" />
               )}
-              <span>Simpan Proyek</span>
+              <span>Save Project</span>
             </button>
           </div>
         </form>

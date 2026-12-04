@@ -30,12 +30,12 @@ export default function Skills({ onAddSkill, onEditSkill }) {
   const { isAdmin } = useAuth();
 
   const handleDelete = async (skill) => {
-    if (!window.confirm(`Hapus skill "${skill.name}"?`)) return;
+    if (!window.confirm(`Delete skill "${skill.name}"?`)) return;
     try {
       await deleteCollectionItem("skills", skill.id);
       await refreshData();
     } catch (error) {
-      alert("Gagal menghapus skill: " + error.message);
+      alert("Failed to delete skill: " + error.message);
     }
   };
 
@@ -47,7 +47,7 @@ export default function Skills({ onAddSkill, onEditSkill }) {
             Tech Stack & Capabilities
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            Keahlian & Teknologi
+            Skills & Technologies
           </h2>
         </div>
 
@@ -57,7 +57,7 @@ export default function Skills({ onAddSkill, onEditSkill }) {
             className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600/15 hover:bg-indigo-600 text-indigo-400 hover:text-white border border-indigo-500/30 px-3.5 py-2 text-xs font-medium transition cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Tambah Skill</span>
+            <span>Add Skill</span>
           </button>
         )}
       </div>
@@ -86,7 +86,7 @@ export default function Skills({ onAddSkill, onEditSkill }) {
 
                 {groupSkills.length === 0 ? (
                   <p className="text-xs text-zinc-400 italic">
-                    Belum ada skill di kategori ini.
+                    No skills in this category yet.
                   </p>
                 ) : (
                   <div className="flex flex-wrap gap-2">
@@ -114,7 +114,7 @@ export default function Skills({ onAddSkill, onEditSkill }) {
                             <button
                               onClick={() => handleDelete(skill)}
                               className="text-red-400 hover:text-red-300 cursor-pointer"
-                              title="Hapus"
+                              title="Delete"
                             >
                               <Trash2 className="w-3 h-3" />
                             </button>

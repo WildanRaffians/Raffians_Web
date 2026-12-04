@@ -3,7 +3,7 @@ export const uploadImageToCloudinary = async (file) => {
   const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
   if (!cloudName || !uploadPreset) {
-    throw new Error("Konfigurasi Cloudinary di .env.local belum lengkap.");
+    throw new Error("Cloudinary configuration in .env.local is incomplete.");
   }
 
   const formData = new FormData();
@@ -19,7 +19,7 @@ export const uploadImageToCloudinary = async (file) => {
   );
 
   if (!response.ok) {
-    throw new Error("Gagal mengunggah gambar ke Cloudinary.");
+    throw new Error("Failed to upload image to Cloudinary.");
   }
 
   const data = await response.json();

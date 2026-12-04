@@ -21,7 +21,7 @@ export default function LoginModal({ isOpen, onClose }) {
       setPassword("");
       onClose();
     } catch (err) {
-      setError("Email atau password salah. Pastikan akun terdaftar di Firebase Auth.");
+      setError("Invalid email or password. Make sure the account is registered in Firebase Auth.");
     } finally {
       setLoading(false);
     }
@@ -38,7 +38,7 @@ export default function LoginModal({ isOpen, onClose }) {
             <div>
               <h3 className="font-semibold text-lg">Admin Access</h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Masuk untuk mengedit konten portofolio
+                Sign in to edit portfolio content
               </p>
             </div>
           </div>
@@ -60,7 +60,7 @@ export default function LoginModal({ isOpen, onClose }) {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
-              Email Admin
+              Admin Email
             </label>
             <input
               type="email"
@@ -89,7 +89,7 @@ export default function LoginModal({ isOpen, onClose }) {
             disabled={loading}
             className="w-full flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-3 text-sm transition disabled:opacity-50 cursor-pointer"
           >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Masuk ke Mode Edit"}
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Sign In to Edit Mode"}
           </button>
         </form>
       </div>

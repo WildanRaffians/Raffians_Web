@@ -4,9 +4,11 @@ import { DataProvider, usePortfolioData } from "./context/DataContext";
 import Navbar from "./components/layout/Navbar";
 import AdminDock from "./components/layout/AdminDock";
 import HeroBento from "./components/sections/HeroBento";
-import Projects from "./components/sections/Projects";
+import Education from "./components/sections/Education";
 import Experience from "./components/sections/Experience";
+import Projects from "./components/sections/Projects";
 import Skills from "./components/sections/Skills";
+import Certifications from "./components/sections/Certifications";
 import LoginModal from "./components/modals/LoginModal";
 import ProfileFormModal from "./components/modals/ProfileFormModal";
 import ProjectDetailModal from "./components/modals/ProjectDetailModal";
@@ -24,20 +26,49 @@ function PortfolioContent() {
   const [isProjectFormOpen, setIsProjectFormOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
 
-  // State Pengalaman
+  // State Pendidikan & Pengalaman
   const [isExpFormOpen, setIsExpFormOpen] = useState(false);
   const [editingExp, setEditingExp] = useState(null);
+  const [expDefaultType, setExpDefaultType] = useState("Internship");
 
   // State Skill
   const [isSkillFormOpen, setIsSkillFormOpen] = useState(false);
   const [editingSkill, setEditingSkill] = useState(null);
 
+  const openEducationForm = (item = null) => {
+    setEditingExp(item);
+    setExpDefaultType("Education");
+    setIsExpFormOpen(true);
+  };
+
+  const openExperienceForm = (item = null) => {
+    setEditingExp(item);
+    setExpDefaultType("Internship");
+    setIsExpFormOpen(true);
+  };
+
+  const openCertificationForm = (item = null) => {
+    setEditingExp(item);
+    setExpDefaultType("Certification");
+    setIsExpFormOpen(true);
+  };
+
   return (
     <div className="min-h-screen pb-36 md:pb-24">
       <Navbar onOpenLogin={() => setIsLoginOpen(true)} />
 
-      <main className="max-w-5xl mx-auto px-4 pt-24 sm:pt-28 space-y-24">
+      <main className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-24 sm:pt-28 space-y-24">
         <HeroBento onEditProfile={() => setIsProfileEditOpen(true)} />
+
+        <Education
+          onAddEducation={() => openEducationForm(null)}
+          onEditEducation={(edu) => openEducationForm(edu)}
+        />
+
+        <Experience
+          onAddExperience={() => openExperienceForm(null)}
+          onEditExperience={(exp) => openExperienceForm(exp)}
+        />
 
         <Projects
           onSelectProject={(project) => setSelectedProject(project)}
@@ -51,17 +82,6 @@ function PortfolioContent() {
           }}
         />
 
-        <Experience
-          onAddExperience={() => {
-            setEditingExp(null);
-            setIsExpFormOpen(true);
-          }}
-          onEditExperience={(exp) => {
-            setEditingExp(exp);
-            setIsExpFormOpen(true);
-          }}
-        />
-
         <Skills
           onAddSkill={() => {
             setEditingSkill(null);
@@ -72,10 +92,15 @@ function PortfolioContent() {
             setIsSkillFormOpen(true);
           }}
         />
+
+        <Certifications
+          onAddCertification={() => openCertificationForm(null)}
+          onEditCertification={(cert) => openCertificationForm(cert)}
+        />
       </main>
 
       {/* Footer Minimalis */}
-      <footer className="max-w-5xl mx-auto px-4 mt-24 pt-8 border-t border-zinc-200/70 dark:border-zinc-800/70 text-center text-xs font-mono text-zinc-500">
+      <footer className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 mt-24 pt-8 border-t border-zinc-200/70 dark:border-zinc-800/70 text-center text-xs font-mono text-zinc-500">
         <p>
           © {new Date().getFullYear()} {profile?.name || "Portfolio"}. Built with React, Vite & Firebase.
         </p>
@@ -83,18 +108,17 @@ function PortfolioContent() {
 
       <AdminDock
         onEditProfile={() => setIsProfileEditOpen(true)}
+        onAddEducation={() => openEducationForm(null)}
+        onAddExperience={() => openExperienceForm(null)}
         onAddProject={() => {
           setEditingProject(null);
           setIsProjectFormOpen(true);
-        }}
-        onAddExperience={() => {
-          setEditingExp(null);
-          setIsExpFormOpen(true);
         }}
         onAddSkill={() => {
           setEditingSkill(null);
           setIsSkillFormOpen(true);
         }}
+        onAddCertification={() => openCertificationForm(null)}
       />
 
       {/* Modals */}
@@ -116,6 +140,7 @@ function PortfolioContent() {
         isOpen={isExpFormOpen}
         onClose={() => setIsExpFormOpen(false)}
         initialData={editingExp}
+        defaultType={expDefaultType}
       />
       <SkillFormModal
         isOpen={isSkillFormOpen}
