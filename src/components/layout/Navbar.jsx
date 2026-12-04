@@ -61,15 +61,6 @@ export default function Navbar({ onOpenLogin }) {
     { label: "Certifications", mobileLabel: "Certs", href: "#certifications", icon: Award },
   ];
 
-  const initials = profile?.name
-    ? profile.name
-        .split(" ")
-        .map((n) => n[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase()
-    : "DEV";
-
   return (
     <>
       {/* TOP NAVBAR (Desktop penuh, Mobile hanya header ringkas) */}
@@ -81,9 +72,11 @@ export default function Navbar({ onOpenLogin }) {
             className="flex items-center gap-2.5 font-mono font-bold text-sm tracking-tight select-none cursor-pointer"
             title="Portfolio"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-white text-xs shrink-0">
-              {initials}
-            </span>
+            <img
+              src="/logo.png"
+              alt={profile?.name || "Portfolio Logo"}
+              className="h-8 w-8 rounded-full object-cover shrink-0 border border-zinc-200/80 dark:border-zinc-700/80"
+            />
             {isAdmin && (
               <span className="inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/40 px-2.5 py-0.5 text-[11px] font-mono font-medium text-emerald-500">
                 Admin
