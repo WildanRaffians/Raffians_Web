@@ -162,7 +162,7 @@ export default function HeroBento({ onEditProfile }) {
 
             {/* Nama & Role Dinamis */}
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white mb-2">
-              {profile?.name || "Your Name"}
+              {profile?.name || "My name is..."}
             </h1>
 
             <div className="h-8 sm:h-9 overflow-hidden mb-4">
@@ -191,7 +191,7 @@ export default function HeroBento({ onEditProfile }) {
               href="#projects"
               className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-3 text-sm transition active:scale-95"
             >
-              <span>View Projects</span>
+              <span>Projects</span>
               <ArrowDownRight className="w-4 h-4" />
             </a>
 
@@ -203,7 +203,7 @@ export default function HeroBento({ onEditProfile }) {
                 className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-medium px-5 py-3 text-sm transition active:scale-95"
               >
                 <FileText className="w-4 h-4 text-indigo-500" />
-                <span>Download CV</span>
+                <span>CV</span>
               </a>
             )}
           </div>
@@ -235,7 +235,7 @@ export default function HeroBento({ onEditProfile }) {
                   : "DEV"}
               </span>
               <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                Profile photo not set
+                Load Profile photo
               </span>
             </div>
           )}
@@ -368,7 +368,7 @@ export default function HeroBento({ onEditProfile }) {
                   Based in
                 </p>
                 <p className="text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-200 truncate">
-                  {profile?.address || "Subang, West Java, Indonesia"}
+                  {profile?.address || "Indonesia"}
                 </p>
               </div>
             </div>
@@ -393,7 +393,7 @@ export default function HeroBento({ onEditProfile }) {
                     Direct Email
                   </p>
                   <p className="text-xs sm:text-sm font-mono text-zinc-800 dark:text-zinc-200 truncate">
-                    {profile?.email || "your@email.com"}
+                    {profile?.email || "waitmy@gmail.is"}
                   </p>
                 </div>
               </div>

@@ -70,11 +70,11 @@ export default function Navbar({ onOpenLogin }) {
           <button
             onClick={handleSecretLogoTap}
             className="flex items-center gap-2.5 font-mono font-bold text-sm tracking-tight select-none cursor-pointer"
-            title="Portfolio"
+            title="Raffians"
           >
             <img
               src="/logo.png"
-              alt={profile?.name || "Portfolio Logo"}
+              alt={profile?.name || "Raffians Logo"}
               className="h-8 w-8 rounded-full object-cover shrink-0 border border-zinc-200/80 dark:border-zinc-700/80"
             />
             {isAdmin && (
@@ -112,7 +112,7 @@ export default function Navbar({ onOpenLogin }) {
         </div>
       </header>
 
-      {/* BOTTOM FLOATING DOCK (Khusus Layar Mobile < 768px) */}
+      {/* BOTTOM FLOATING DOCK (Khusus Layar Mobile < 800px) */}
       <nav className="md:hidden fixed bottom-4 inset-x-3 z-40">
         <div className="mx-auto max-w-md flex items-center justify-around rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-lg p-1.5 shadow-2xl">
           {navItems.map((item) => {

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export default function useIsMobile(breakpointPx = 767) {
+export default function useIsMobile(breakpointPx = 799) {
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== "undefined"
       ? window.matchMedia(`(max-width: ${breakpointPx}px)`).matches
