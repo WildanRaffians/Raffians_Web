@@ -108,7 +108,17 @@ function PortfolioContent() {
       {/* Footer Minimalis */}
       <footer className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 mt-24 pt-8 border-t border-zinc-200/70 dark:border-zinc-800/70 text-center text-xs font-mono text-zinc-500">
         <p>
-          © {new Date().getFullYear()} {profile?.name || "Portfolio"}. Built with React, Vite & Firebase.
+          © {new Date().getFullYear()} {profile?.name || "Portfolio"}. Built with React, Vite & Firebase. 
+        </p>
+        <p className="mt-1">
+          <a
+            href="https://github.com/WildanRaffians/Raffians_Web"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-indigo-500 transition-colors"
+          >
+            https://github.com/WildanRaffians/Raffians_Web
+          </a>
         </p>
       </footer>
 
