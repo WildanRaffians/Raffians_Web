@@ -5,12 +5,17 @@ import {
   addCollectionItem,
   updateCollectionItem,
 } from "../../services/firestoreService";
+import { DEFAULT_SKILL_CATEGORIES } from "../../constants/categories";
 
 export default function SkillFormModal({ isOpen, onClose, initialData }) {
-  const { refreshData } = usePortfolioData();
+  const { profile, refreshData } = usePortfolioData();
+  const skillCategories =
+    profile?.skillCategories || DEFAULT_SKILL_CATEGORIES;
+  const defaultCategoryId = skillCategories[0]?.id || "app-dev";
+
   const [formData, setFormData] = useState({
     name: "",
-    category: "app-dev",
+    category: defaultCategoryId,
     level: "",
     order: 1,
   });
@@ -21,20 +26,20 @@ export default function SkillFormModal({ isOpen, onClose, initialData }) {
       if (initialData) {
         setFormData({
           name: initialData.name || "",
-          category: initialData.category || "app-dev",
+          category: initialData.category || defaultCategoryId,
           level: initialData.level || "",
           order: initialData.order ?? 1,
         });
       } else {
         setFormData({
           name: "",
-          category: "app-dev",
+          category: defaultCategoryId,
           level: "",
           order: 1,
         });
       }
     }
-  }, [initialData, isOpen]);
+  }, [initialData, isOpen, defaultCategoryId]);
 
   if (!isOpen) return null;
 
@@ -105,9 +110,15 @@ export default function SkillFormModal({ isOpen, onClose, initialData }) {
               }
               className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-3 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
             >
-              <option value="app-dev">Application Development</option>
-              <option value="data">Data & Analytics</option>
-              <option value="tools">Tools, Hardware & Others</option>
+              {skillCategories.map((cat) => (
+                <option key={cat.id} value={cat.id}>
+                  {cat.title}
+                </option>
+              ))}
+              {!skillCategories.some((c) => c.id === formData.category) &&
+                formData.category && (
+                  <option value={formData.category}>{formData.category}</option>
+                )}
             </select>
           </div>
 

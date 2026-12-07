@@ -82,8 +82,8 @@ export default function Navbar({ onOpenLogin }) {
                 Admin
               </span>
             )}
-            <span className="hidden sm:inline text-zinc-800 dark:text-zinc-200">
-              {profile?.name || "Portfolio"}
+            <span className="sm:inline text-zinc-800 dark:text-zinc-200">
+              Raffians
             </span>
           </button>
 

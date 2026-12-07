@@ -1,36 +1,26 @@
-import { Code2, Database, Layers } from "lucide-react";
-
-export const CATEGORY_META = {
-  "app-dev": {
-    label: "Application Dev",
-    colorClass:
-      "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30",
-    icon: Code2,
-  },
-  data: {
-    label: "Data Related",
-    colorClass:
-      "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
-    icon: Database,
-  },
-  else: {
-    label: "Else / R&D",
-    colorClass:
-      "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30",
-    icon: Layers,
-  },
-};
+import { usePortfolioData } from "../../context/DataContext";
+import {
+  DEFAULT_PROJECT_CATEGORIES,
+  getColorTheme,
+} from "../../constants/categories";
+import CategoryIcon from "./CategoryIcon";
 
 export default function CategoryBadge({ category }) {
-  const meta = CATEGORY_META[category] || CATEGORY_META.else;
-  const Icon = meta.icon;
+  const { profile } = usePortfolioData();
+  const categories = profile?.projectCategories || DEFAULT_PROJECT_CATEGORIES;
+  const matched =
+    categories.find((c) => c.id === category) ||
+    DEFAULT_PROJECT_CATEGORIES.find((c) => c.id === category);
+
+  const label = matched?.label || category || "Other";
+  const colorTheme = getColorTheme(matched?.color);
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-mono font-medium ${meta.colorClass}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-mono font-medium ${colorTheme.badge}`}
     >
-      <Icon className="w-3 h-3" />
-      <span>{meta.label}</span>
+      <CategoryIcon iconKey={matched?.icon} className="w-3 h-3" />
+      <span>{label}</span>
     </span>
   );
 }

@@ -1,5 +1,9 @@
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { getProfile, getCollectionData } from "../services/firestoreService";
+import {
+  DEFAULT_PROJECT_CATEGORIES,
+  DEFAULT_SKILL_CATEGORIES,
+} from "../constants/categories";
 
 const DataContext = createContext();
 
@@ -21,6 +25,8 @@ const DEFAULT_PROFILE = {
   x: "https://x.com",
   facebook: "https://facebook.com",
   email: "your@email.com",
+  projectCategories: DEFAULT_PROJECT_CATEGORIES,
+  skillCategories: DEFAULT_SKILL_CATEGORIES,
 };
 
 export const DataProvider = ({ children }) => {
@@ -40,7 +46,22 @@ export const DataProvider = ({ children }) => {
         getCollectionData("skills", "order"),
       ]);
 
-      if (profileRes) setProfile({ ...DEFAULT_PROFILE, ...profileRes });
+      if (profileRes) {
+        setProfile({
+          ...DEFAULT_PROFILE,
+          ...profileRes,
+          projectCategories:
+            Array.isArray(profileRes.projectCategories) &&
+            profileRes.projectCategories.length > 0
+              ? profileRes.projectCategories
+              : DEFAULT_PROJECT_CATEGORIES,
+          skillCategories:
+            Array.isArray(profileRes.skillCategories) &&
+            profileRes.skillCategories.length > 0
+              ? profileRes.skillCategories
+              : DEFAULT_SKILL_CATEGORIES,
+        });
+      }
       setProjects(projectsRes);
       setExperiences(expRes);
       setSkills(skillsRes);

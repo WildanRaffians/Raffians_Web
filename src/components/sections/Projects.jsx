@@ -6,32 +6,48 @@ import {
   Trash2,
   FolderPlus,
   Image as ImageIcon,
+  Tags,
 } from "lucide-react";
 import { usePortfolioData } from "../../context/DataContext";
 import { useAuth } from "../../context/AuthContext";
 import { deleteCollectionItem } from "../../services/firestoreService";
+import { DEFAULT_PROJECT_CATEGORIES } from "../../constants/categories";
+import useIsMobile from "../../hooks/useIsMobile";
 import CategoryBadge from "../ui/Badge";
-
-const FILTER_TABS = [
-  { id: "all", label: "All Projects" },
-  { id: "app-dev", label: "Application Dev" },
-  { id: "data", label: "Data Related" },
-  { id: "else", label: "Else" },
-];
+import ShowMoreButton from "../ui/ShowMoreButton";
 
 export default function Projects({
   onSelectProject,
   onAddProject,
   onEditProject,
+  onManageCategories,
 }) {
-  const { projects, refreshData } = usePortfolioData();
+  const { profile, projects, refreshData } = usePortfolioData();
   const { isAdmin } = useAuth();
+  const isMobile = useIsMobile();
   const [activeTab, setActiveTab] = useState("all");
+  const [showAll, setShowAll] = useState(false);
+
+  const projectCategories =
+    profile?.projectCategories || DEFAULT_PROJECT_CATEGORIES;
+  const filterTabs = [
+    { id: "all", label: "All Projects" },
+    ...projectCategories.map((cat) => ({ id: cat.id, label: cat.label })),
+  ];
+  const resolvedTab = filterTabs.some((t) => t.id === activeTab)
+    ? activeTab
+    : "all";
 
   const filteredProjects =
-    activeTab === "all"
+    resolvedTab === "all"
       ? projects
-      : projects.filter((project) => project.category === activeTab);
+      : projects.filter((project) => project.category === resolvedTab);
+
+  const maxVisible = isMobile ? 2 : 4;
+  const visibleProjects = showAll
+    ? filteredProjects
+    : filteredProjects.slice(0, maxVisible);
+  const hasMore = filteredProjects.length > maxVisible;
 
   const handleDelete = async (e, project) => {
     e.stopPropagation();
@@ -59,31 +75,47 @@ export default function Projects({
           </h2>
         </div>
 
-        {/* Filter Tabs (Horizontal Scroll di Mobile) */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
-          {FILTER_TABS.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`relative whitespace-nowrap rounded-full px-4 py-2 text-xs font-mono font-medium transition cursor-pointer ${
-                  isActive
-                    ? "text-white"
-                    : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60"
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="activeProjectTab"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-indigo-600 -z-10"
-                  />
-                )}
-                {tab.label}
-              </button>
-            );
-          })}
+        {/* Filter Tabs & Admin Category Manager */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+            {filterTabs.map((tab) => {
+              const isActive = resolvedTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    setShowAll(false);
+                  }}
+                  className={`relative whitespace-nowrap rounded-full px-4 py-2 text-xs font-mono font-medium transition cursor-pointer ${
+                    isActive
+                      ? "text-white"
+                      : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeProjectTab"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-indigo-600 -z-10"
+                    />
+                  )}
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {isAdmin && (
+            <button
+              onClick={onManageCategories}
+              title="Manage Project Categories"
+              className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-600/10 hover:bg-indigo-600 text-indigo-400 hover:text-white px-3.5 py-2 text-xs font-medium transition cursor-pointer"
+            >
+              <Tags className="w-3.5 h-3.5" />
+              <span>Categories</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -104,9 +136,10 @@ export default function Projects({
           )}
         </div>
       ) : (
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => {
+        <>
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <AnimatePresence mode="popLayout">
+              {visibleProjects.map((project) => {
               const thumbnail =
                 project.images && project.images.length > 0
                   ? project.images[0]
@@ -203,7 +236,16 @@ export default function Projects({
               );
             })}
           </AnimatePresence>
-        </motion.div>
+          </motion.div>
+
+          {hasMore && (
+            <ShowMoreButton
+              expanded={showAll}
+              remainingCount={filteredProjects.length - maxVisible}
+              onToggle={() => setShowAll((prev) => !prev)}
+            />
+          )}
+        </>
       )}
     </section>
   );

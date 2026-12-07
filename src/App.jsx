@@ -15,6 +15,7 @@ import ProjectDetailModal from "./components/modals/ProjectDetailModal";
 import ProjectFormModal from "./components/modals/ProjectFormModal";
 import ExperienceFormModal from "./components/modals/ExperienceFormModal";
 import SkillFormModal from "./components/modals/SkillFormModal";
+import CategoryManagerModal from "./components/modals/CategoryManagerModal";
 
 function PortfolioContent() {
   const { profile } = usePortfolioData();
@@ -34,6 +35,9 @@ function PortfolioContent() {
   // State Skill
   const [isSkillFormOpen, setIsSkillFormOpen] = useState(false);
   const [editingSkill, setEditingSkill] = useState(null);
+
+  // State Pengelola Kategori ("project" | "skill" | null)
+  const [categoryModalMode, setCategoryModalMode] = useState(null);
 
   const openEducationForm = (item = null) => {
     setEditingExp(item);
@@ -80,6 +84,7 @@ function PortfolioContent() {
             setEditingProject(project);
             setIsProjectFormOpen(true);
           }}
+          onManageCategories={() => setCategoryModalMode("project")}
         />
 
         <Skills
@@ -91,6 +96,7 @@ function PortfolioContent() {
             setEditingSkill(skill);
             setIsSkillFormOpen(true);
           }}
+          onManageCategories={() => setCategoryModalMode("skill")}
         />
 
         <Certifications
@@ -147,6 +153,13 @@ function PortfolioContent() {
         onClose={() => setIsSkillFormOpen(false)}
         initialData={editingSkill}
       />
+      {categoryModalMode && (
+        <CategoryManagerModal
+          key={categoryModalMode}
+          mode={categoryModalMode}
+          onClose={() => setCategoryModalMode(null)}
+        />
+      )}
     </div>
   );
 }

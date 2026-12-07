@@ -6,12 +6,17 @@ import {
   updateCollectionItem,
 } from "../../services/firestoreService";
 import { uploadImageToCloudinary } from "../../services/cloudinaryService";
+import { DEFAULT_PROJECT_CATEGORIES } from "../../constants/categories";
 
 export default function ProjectFormModal({ isOpen, onClose, initialData }) {
-  const { refreshData } = usePortfolioData();
+  const { profile, refreshData } = usePortfolioData();
+  const projectCategories =
+    profile?.projectCategories || DEFAULT_PROJECT_CATEGORIES;
+  const defaultCategoryId = projectCategories[0]?.id || "app-dev";
+
   const [formData, setFormData] = useState({
     title: "",
-    category: "app-dev",
+    category: defaultCategoryId,
     summary: "",
     problem: "",
     solution: "",
@@ -31,7 +36,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
       if (initialData) {
         setFormData({
           title: initialData.title || "",
-          category: initialData.category || "app-dev",
+          category: initialData.category || defaultCategoryId,
           summary: initialData.summary || "",
           problem: initialData.problem || "",
           solution: initialData.solution || "",
@@ -45,7 +50,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
       } else {
         setFormData({
           title: "",
-          category: "app-dev",
+          category: defaultCategoryId,
           summary: "",
           problem: "",
           solution: "",
@@ -59,7 +64,7 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
       }
       setImageUrlInput("");
     }
-  }, [initialData, isOpen]);
+  }, [initialData, isOpen, defaultCategoryId]);
 
   if (!isOpen) return null;
 
@@ -183,9 +188,15 @@ export default function ProjectFormModal({ isOpen, onClose, initialData }) {
                 }
                 className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-3 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
               >
-                <option value="app-dev">Application Dev</option>
-                <option value="data">Data Related</option>
-                <option value="else">Else (IoT / Research / Other)</option>
+                {projectCategories.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.label}
+                  </option>
+                ))}
+                {!projectCategories.some((c) => c.id === formData.category) &&
+                  formData.category && (
+                    <option value={formData.category}>{formData.category}</option>
+                  )}
               </select>
             </div>
 

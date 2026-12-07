@@ -6,14 +6,16 @@ import {
   Mail,
   Check,
   Edit3,
-  Code2,
-  Database,
-  Layers,
   MapPin,
   Copy,
 } from "lucide-react";
 import { usePortfolioData } from "../../context/DataContext";
 import { useAuth } from "../../context/AuthContext";
+import {
+  DEFAULT_PROJECT_CATEGORIES,
+  getColorTheme,
+} from "../../constants/categories";
+import CategoryIcon from "../ui/CategoryIcon";
 
 export default function HeroBento({ onEditProfile }) {
   const { profile, projects, skills } = usePortfolioData();
@@ -42,9 +44,12 @@ export default function HeroBento({ onEditProfile }) {
   };
 
   // Hitung statistik proyek per kategori secara otomatis
-  const appCount = projects.filter((p) => p.category === "app-dev").length;
-  const dataCount = projects.filter((p) => p.category === "data").length;
-  const elseCount = projects.filter((p) => p.category === "else").length;
+  const projectCategories =
+    profile?.projectCategories || DEFAULT_PROJECT_CATEGORIES;
+  const statCategories = projectCategories.slice(0, 3).map((cat) => ({
+    ...cat,
+    count: projects.filter((p) => p.category === cat.id).length,
+  }));
 
   // Kumpulkan daftar teknologi dari skills (atau fallback dari techStack proyek)
   const techList =
@@ -269,51 +274,37 @@ export default function HeroBento({ onEditProfile }) {
           className="md:col-span-7 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/50 backdrop-blur-md p-4 sm:p-5 shadow-sm flex flex-col justify-center"
         >
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
-            {/* 3 Kartu Statistik Kategori Proyek */}
-            <div className="sm:col-span-6 grid grid-cols-3 gap-2.5">
-              {[
-                {
-                  label: "App Dev",
-                  count: appCount,
-                  icon: Code2,
-                  iconClass: "text-indigo-500",
-                  badgeClass: "bg-indigo-500/10 border-indigo-500/20",
-                  hoverClass: "hover:border-indigo-500/40",
-                },
-                {
-                  label: "Data",
-                  count: dataCount,
-                  icon: Database,
-                  iconClass: "text-emerald-500",
-                  badgeClass: "bg-emerald-500/10 border-emerald-500/20",
-                  hoverClass: "hover:border-emerald-500/40",
-                },
-                {
-                  label: "Others",
-                  count: elseCount,
-                  icon: Layers,
-                  iconClass: "text-amber-500",
-                  badgeClass: "bg-amber-500/10 border-amber-500/20",
-                  hoverClass: "hover:border-amber-500/40",
-                },
-              ].map((stat) => {
-                const Icon = stat.icon;
+            {/* Kartu Statistik Kategori Proyek */}
+            <div
+              className={`sm:col-span-6 grid gap-2.5 ${
+                statCategories.length === 1
+                  ? "grid-cols-1"
+                  : statCategories.length === 2
+                  ? "grid-cols-2"
+                  : "grid-cols-3"
+              }`}
+            >
+              {statCategories.map((cat) => {
+                const colorTheme = getColorTheme(cat.color);
                 return (
                   <div
-                    key={stat.label}
-                    className={`group rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-zinc-50/90 dark:bg-zinc-950/70 ${stat.hoverClass} p-3.5 flex flex-col justify-between transition-colors`}
+                    key={cat.id}
+                    className={`group rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-zinc-50/90 dark:bg-zinc-950/70 ${colorTheme.hoverBorder} p-3.5 flex flex-col justify-between transition-colors`}
                   >
                     <div
-                      className={`w-8 h-8 rounded-xl border ${stat.badgeClass} flex items-center justify-center mb-3 group-hover:scale-105 transition-transform`}
+                      className={`w-8 h-8 rounded-xl border ${colorTheme.iconBox} flex items-center justify-center mb-3 group-hover:scale-105 transition-transform`}
                     >
-                      <Icon className={`w-4 h-4 ${stat.iconClass}`} />
+                      <CategoryIcon
+                        iconKey={cat.icon}
+                        className={`w-4 h-4 ${colorTheme.iconText}`}
+                      />
                     </div>
                     <div>
                       <div className="text-2xl font-bold font-mono tracking-tight text-zinc-900 dark:text-white leading-none">
-                        {stat.count}
+                        {cat.count}
                       </div>
                       <div className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 mt-1.5 truncate">
-                        {stat.label}
+                        {cat.shortLabel || cat.label}
                       </div>
                     </div>
                   </div>

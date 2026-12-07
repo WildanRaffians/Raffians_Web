@@ -1,33 +1,47 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Code2, Database, Wrench, Plus, Trash2, Edit3 } from "lucide-react";
+import { Plus, Trash2, Edit3, Tags } from "lucide-react";
 import { usePortfolioData } from "../../context/DataContext";
 import { useAuth } from "../../context/AuthContext";
 import { deleteCollectionItem } from "../../services/firestoreService";
+import {
+  DEFAULT_SKILL_CATEGORIES,
+  getColorTheme,
+} from "../../constants/categories";
+import useIsMobile from "../../hooks/useIsMobile";
+import CategoryIcon from "../ui/CategoryIcon";
+import ShowMoreButton from "../ui/ShowMoreButton";
 
-const SKILL_GROUPS = [
-  {
-    id: "app-dev",
-    title: "Application Development",
-    icon: Code2,
-    accent: "text-indigo-500",
-  },
-  {
-    id: "data",
-    title: "Data & Analytics",
-    icon: Database,
-    accent: "text-emerald-500",
-  },
-  {
-    id: "tools",
-    title: "Tools, Hardware & Others",
-    icon: Wrench,
-    accent: "text-amber-500",
-  },
-];
-
-export default function Skills({ onAddSkill, onEditSkill }) {
-  const { skills, refreshData } = usePortfolioData();
+export default function Skills({
+  onAddSkill,
+  onEditSkill,
+  onManageCategories,
+}) {
+  const { profile, skills, refreshData } = usePortfolioData();
   const { isAdmin } = useAuth();
+  const isMobile = useIsMobile();
+  const [showAllMobile, setShowAllMobile] = useState(false);
+
+  const skillGroups = profile?.skillCategories || DEFAULT_SKILL_CATEGORIES;
+  const knownIds = new Set(skillGroups.map((g) => g.id));
+  const orphanedSkills = skills.filter((s) => !knownIds.has(s.category));
+  const displayGroups =
+    orphanedSkills.length > 0
+      ? [
+          ...skillGroups,
+          {
+            id: "__uncategorized",
+            title: "Other Skills",
+            color: "violet",
+            icon: "layers",
+            isOrphanGroup: true,
+          },
+        ]
+      : skillGroups;
+
+  const visibleGroups =
+    isMobile && !showAllMobile ? displayGroups.slice(0, 2) : displayGroups;
+  const hasMoreOnMobile = isMobile && displayGroups.length > 2;
 
   const handleDelete = async (skill) => {
     if (!window.confirm(`Delete skill "${skill.name}"?`)) return;
@@ -52,20 +66,32 @@ export default function Skills({ onAddSkill, onEditSkill }) {
         </div>
 
         {isAdmin && (
-          <button
-            onClick={onAddSkill}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600/15 hover:bg-indigo-600 text-indigo-400 hover:text-white border border-indigo-500/30 px-3.5 py-2 text-xs font-medium transition cursor-pointer"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Add Skill</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={onManageCategories}
+              title="Manage Skill Categories"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 hover:bg-indigo-600/15 text-zinc-600 dark:text-zinc-300 hover:text-indigo-400 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/30 px-3.5 py-2 text-xs font-medium transition cursor-pointer"
+            >
+              <Tags className="w-3.5 h-3.5" />
+              <span>Categories</span>
+            </button>
+            <button
+              onClick={onAddSkill}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600/15 hover:bg-indigo-600 text-indigo-400 hover:text-white border border-indigo-500/30 px-3.5 py-2 text-xs font-medium transition cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Add Skill</span>
+            </button>
+          </div>
         )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {SKILL_GROUPS.map((group, idx) => {
-          const Icon = group.icon;
-          const groupSkills = skills.filter((s) => s.category === group.id);
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {visibleGroups.map((group, idx) => {
+          const colorTheme = getColorTheme(group.color);
+          const groupSkills = group.isOrphanGroup
+            ? orphanedSkills
+            : skills.filter((s) => s.category === group.id);
 
           return (
             <motion.div
@@ -79,7 +105,10 @@ export default function Skills({ onAddSkill, onEditSkill }) {
               <div>
                 <div className="flex items-center gap-2.5 mb-5">
                   <div className="p-2.5 rounded-2xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200/70 dark:border-zinc-800">
-                    <Icon className={`w-5 h-5 ${group.accent}`} />
+                    <CategoryIcon
+                      iconKey={group.isOrphanGroup ? "layers" : group.icon}
+                      className={`w-5 h-5 ${colorTheme.iconText}`}
+                    />
                   </div>
                   <h3 className="font-bold text-base">{group.title}</h3>
                 </div>
@@ -129,6 +158,14 @@ export default function Skills({ onAddSkill, onEditSkill }) {
           );
         })}
       </div>
+
+      {hasMoreOnMobile && (
+        <ShowMoreButton
+          expanded={showAllMobile}
+          remainingCount={displayGroups.length - 2}
+          onToggle={() => setShowAllMobile((prev) => !prev)}
+        />
+      )}
     </section>
   );
 }

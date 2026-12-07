@@ -1,14 +1,22 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Award, Calendar, Edit3, Trash2, Plus, ExternalLink, Building2 } from "lucide-react";
 import { usePortfolioData } from "../../context/DataContext";
 import { useAuth } from "../../context/AuthContext";
 import { deleteCollectionItem } from "../../services/firestoreService";
+import useIsMobile from "../../hooks/useIsMobile";
+import ShowMoreButton from "../ui/ShowMoreButton";
 
 export default function Certifications({ onAddCertification, onEditCertification }) {
   const { experiences, refreshData } = usePortfolioData();
   const { isAdmin } = useAuth();
+  const isMobile = useIsMobile();
+  const [showAllMobile, setShowAllMobile] = useState(false);
 
   const certItems = experiences.filter((item) => item.type === "Certification");
+  const visibleCerts =
+    isMobile && !showAllMobile ? certItems.slice(0, 2) : certItems;
+  const hasMoreOnMobile = isMobile && certItems.length > 2;
 
   const handleDelete = async (cert) => {
     if (!window.confirm(`Delete certification "${cert.role}" from ${cert.organization}?`)) {
@@ -52,8 +60,9 @@ export default function Certifications({ onAddCertification, onEditCertification
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {certItems.map((cert, idx) => {
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {visibleCerts.map((cert, idx) => {
             const points = cert.description || [];
 
             return (
@@ -134,8 +143,17 @@ export default function Certifications({ onAddCertification, onEditCertification
                 )}
               </motion.div>
             );
-          })}
-        </div>
+            })}
+          </div>
+
+          {hasMoreOnMobile && (
+            <ShowMoreButton
+              expanded={showAllMobile}
+              remainingCount={certItems.length - 2}
+              onToggle={() => setShowAllMobile((prev) => !prev)}
+            />
+          )}
+        </>
       )}
     </section>
   );
