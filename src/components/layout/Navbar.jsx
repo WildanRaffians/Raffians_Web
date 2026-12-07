@@ -18,7 +18,7 @@ export default function Navbar({ onOpenLogin }) {
   const [darkMode, setDarkMode] = useState(true);
   const [tapCount, setTapCount] = useState(0);
 
-  // Set default ke Dark Mode saat pertama dimuat
+  // Set default ke Dark Mode saat pertama dimuat & sinkronkan favicon
   useEffect(() => {
     const root = document.documentElement;
     if (darkMode) {
@@ -26,6 +26,11 @@ export default function Navbar({ onOpenLogin }) {
     } else {
       root.classList.remove("dark");
     }
+
+    const logoHref = darkMode ? "/logo.png" : "/logo-light.png";
+    document
+      .querySelectorAll("link[rel='icon'], link[rel='apple-touch-icon']")
+      .forEach((link) => link.setAttribute("href", logoHref));
   }, [darkMode]);
 
   // Shortcut keyboard Ctrl + Shift + L untuk buka Login Modal
@@ -73,7 +78,7 @@ export default function Navbar({ onOpenLogin }) {
             title="Raffians"
           >
             <img
-              src="/logo.png"
+              src={darkMode ? "/logo.png" : "/logo-light.png"}
               alt={profile?.name || "Raffians Logo"}
               className="h-8 w-8 rounded-full object-cover shrink-0 border border-zinc-200/80 dark:border-zinc-700/80"
             />
